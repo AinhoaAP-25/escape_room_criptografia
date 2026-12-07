@@ -60,8 +60,7 @@
         <span class="label">MENSAJE INTERCEPTADO:</span>
         <div class="cipher-text">{{ mensajeCifrado }}</div>
         <p class="freq-clue">
-          <strong>Análisis de frecuencias:</strong> La letra <strong>E</strong> (la más habitual en castellano) 
-          ha sido sustituida por la letra <strong>J</strong> en este mensaje.
+          <strong>Análisis de frecuencias:</strong> La letra repetida <strong>H</strong> corresponde a la consonante <strong>C</strong>, desplazada hacia adelante en el alfabeto.
         </p>
       </div>
 
@@ -139,13 +138,13 @@
 
       <!-- Caja de respuesta -->
       <div class="answer-box" *ngIf="!pruebaSuperada">
-        <label for="respuesta">INTRODUCE EL MENSAJE DESCIFRADO (O PALABRA CLAVE):</label>
+        <label for="respuesta">INTRODUCE LA PALABRA DESCIFRADA:</label>
         <div class="input-group">
           <input 
             id="respuesta"
             type="text" 
             [(ngModel)]="respuestaUsuario" 
-            placeholder="Ej: LA CLAVE..."
+            placeholder="Ej: CLAVE..."
             (keyup.enter)="comprobarRespuesta()"
           />
           <button class="btn-gold" (click)="comprobarRespuesta()">VERIFICAR</button>

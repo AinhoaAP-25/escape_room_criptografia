@@ -17,7 +17,7 @@ export class PruebaElizebeth implements AfterViewInit {
   fase: 'intro' | 'reto' = 'intro';
 
   // Datos del reto César
-  mensajeCifrado = 'QF HQFAJ JXYF JS JQ WJQTO';
+  mensajeCifrado = 'HNSHT';
   alfabeto = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
   desplazamiento = 0; // Valor k controlado por el jugador en la rueda virtual
 
@@ -113,8 +113,7 @@ export class PruebaElizebeth implements AfterViewInit {
   }
 
   irASiguientePrueba(): void {
-    const palabras = this.respuestaUsuario.trim().toUpperCase().split(/\s+/);
-    const fragmento = palabras[palabras.length - 1] || 'FRAGMENTO 2';
+    const fragmento = this.respuestaUsuario.trim().toUpperCase() || 'FRAGMENTO 2';
 
     this.progreso.completarNivel(2, fragmento);
 
