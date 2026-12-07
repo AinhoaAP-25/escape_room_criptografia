@@ -17,17 +17,17 @@ export class PruebaAgnes implements AfterViewInit {
   fase: 'intro' | 'reto' = 'intro';
 
   // Datos del reto de transposición por columnas
-  mensajeCifrado = 'LATLIEEEROESSEHNENCXMJAAV';
-  bloquesCifrados = ['LATLI', 'EEERO', 'ESSEH', 'NENCX', 'MJAAV'];
+  mensajeCifrado = 'EESXMJAXNX';
+  bloquesCifrados = ['EE', 'SX', 'MJ', 'AX', 'NX'];
   ordenColumnas = [3, 1, 5, 2, 4];
 
   // Cuadrícula interactiva de 5 filas x 5 columnas
-  grid: string[][] = Array.from({ length: 5 }, () => Array(5).fill(''));
+  grid: string[][] = Array.from({ length: 2 }, () => Array(5).fill(''));
 
   // Pistas progresivas
   pistas = [
     'Pista 1: No tienes que cambiar ninguna letra. Solamente necesitas descubrir dónde va cada una.',
-    'Pista 2: El primer grupo de cinco letras (LATLI) pertenece a la columna cuyo número es 1 (la segunda columna empezando por la izquierda).',
+    'Pista 2: El primer grupo de dos letras (EE) pertenece a la columna cuyo número es 1 (la segunda columna empezando por la izquierda).',
     'Pista 3: Cuando hayas colocado los 5 bloques en sus columnas correspondientes (1 al 5), lee las filas de izquierda a derecha.'
   ];
   pistasDesbloqueadas = 0;
@@ -79,7 +79,7 @@ export class PruebaAgnes implements AfterViewInit {
   }
 
   limpiarCuadricula(): void {
-    this.grid = Array.from({ length: 5 }, () => Array(5).fill(''));
+    this.grid = Array.from({ length: 2 }, () => Array(5).fill(''));
   }
 
   // Asegura que en cada celda haya solo 1 letra en mayúscula
@@ -101,7 +101,7 @@ export class PruebaAgnes implements AfterViewInit {
         nuevaFila = Math.max(0, fila - 1);
         break;
       case 'ArrowDown':
-        nuevaFila = Math.min(4, fila + 1);
+        nuevaFila = Math.min(1, fila + 1);
         break;
       case 'ArrowLeft':
         if (col > 0) {
@@ -115,7 +115,7 @@ export class PruebaAgnes implements AfterViewInit {
       case ' ':
         if (col < 4) {
           nuevaCol = col + 1;
-        } else if (fila < 4) {
+        } else if (fila < 1) {
           nuevaFila = fila + 1;
           nuevaCol = 0;
         }
@@ -160,9 +160,7 @@ export class PruebaAgnes implements AfterViewInit {
   }
 
   irASiguientePrueba(): void {
-    // Extrae la última palabra que escribió el jugador (el fragmento) sin tenerla escrita en el código
-    const palabras = this.respuestaUsuario.trim().toUpperCase().split(/\s+/);
-    const fragmento = palabras[palabras.length - 1] || 'FRAGMENTO 1';
+    const fragmento = this.respuestaUsuario.trim().toUpperCase().replace(/X+$/, '') || 'FRAGMENTO 1';
 
     this.progreso.completarNivel(1, fragmento);
 

@@ -52,7 +52,7 @@
       </p>
 
       <div class="intercepted-box">
-        <span class="label">MENSAJE INTERCEPTADO (25 CARACTERES):</span>
+        <span class="label">MENSAJE INTERCEPTADO (10 CARACTERES):</span>
         <div class="cipher-blocks">
           <span class="block" *ngFor="let b of bloquesCifrados; let i = index">
             <small>Col {{ i + 1 }}</small>
@@ -113,13 +113,13 @@
 
       <!-- Caja de respuesta final -->
       <div class="answer-box" *ngIf="!pruebaSuperada">
-        <label for="respuesta">INTRODUCE EL MENSAJE DESCIFRADO (O PALABRA CLAVE):</label>
+        <label for="respuesta">INTRODUCE LA PALABRA DESCIFRADA:</label>
         <div class="input-group">
           <input 
             id="respuesta"
             type="text" 
             [(ngModel)]="respuestaUsuario" 
-            placeholder="Ej: EL MENSAJE..."
+            placeholder="Ej: CODIGO..."
             (keyup.enter)="comprobarRespuesta()"
           />
           <button class="btn-gold" (click)="comprobarRespuesta()">VERIFICAR</button>

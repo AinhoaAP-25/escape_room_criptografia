@@ -63,12 +63,10 @@ export class ValidadorService {
     const clave = 73;
     const bancoCifrado: Record<number, number[][]> = {
       1: [
-        // Frase completa (28 chars)
-        [12, 5, 105, 4, 12, 7, 26, 8, 3, 12, 105, 12, 26, 29, 8, 105, 12, 7, 105, 12, 5, 105, 8, 27, 10, 1, 0, 31, 6],
-        // Frase con X final (29 chars)
-        [12, 5, 105, 4, 12, 7, 26, 8, 3, 12, 105, 12, 26, 29, 8, 105, 12, 7, 105, 12, 5, 105, 8, 27, 10, 1, 0, 31, 6, 17],
-        // Palabra clave (7 chars)
-        [8, 27, 10, 1, 0, 31, 6]
+        // Palabra clave: 7 letras
+        [4, 12, 7, 26, 8, 3, 12],
+        // Con el relleno de la matriz: 10 letras
+        [4, 12, 7, 26, 8, 3, 12, 17, 17, 17]
       ],
       2: [
         [5, 8, 105, 10, 5, 8, 31, 12, 105, 12, 26, 29, 8, 105, 12, 7, 105, 12, 5, 105, 27, 12, 5, 6, 3],
