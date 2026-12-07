@@ -214,7 +214,7 @@
       <div class="answer-box" *ngIf="!pruebaSuperada">
 
         <label for="respuesta">
-          INTRODUCE EL MENSAJE DESCIFRADO:
+          INTRODUCE LA PALABRA DESCIFRADA:
         </label>
 
         <div class="input-group">
@@ -223,7 +223,7 @@
             id="respuesta"
             type="text"
             [(ngModel)]="respuestaUsuario"
-            placeholder="Ej: DIRIGETE A..."
+            placeholder="Ej: CLAVE..."
             (keyup.enter)="comprobarRespuesta()"
           />
 
@@ -251,10 +251,6 @@
           ¡Brillante deducción! Has descifrado el mensaje
           utilizando el método de Vigenère y has seguido
           los pasos de Mavis Batey.
-        </p>
-
-        <p class="success-location">
-          DIRÍGETE A LA TORRE NORTE
         </p>
 
         <button class="btn-gold" (click)="irASiguientePrueba()">

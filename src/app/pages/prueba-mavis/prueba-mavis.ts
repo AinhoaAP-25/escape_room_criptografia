@@ -18,7 +18,7 @@ export class PruebaMavis implements AfterViewInit {
   fase: 'intro' | 'reto' = 'intro';
 
   // Datos del reto Vigenère
-  mensajeCifrado = 'EIKMEFTXEJBTHVPFNHVRF';
+  mensajeCifrado = 'QRHXCHEG';
   clave = 'BATEY';
   alfabeto = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
@@ -147,12 +147,7 @@ export class PruebaMavis implements AfterViewInit {
   }
 
   irASiguientePrueba(): void {
-    const palabras = this.respuestaUsuario
-      .trim()
-      .toUpperCase()
-      .split(/\s+/);
-
-    const fragmento = palabras[palabras.length - 1] || 'NORTE';
+    const fragmento = this.respuestaUsuario.trim().toUpperCase() || 'FRAGMENTO 4';
 
     this.progreso.completarNivel(4, fragmento);
 
