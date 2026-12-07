@@ -127,13 +127,13 @@
 
       <!-- Caja de respuesta -->
       <div class="answer-box" *ngIf="!pruebaSuperada">
-        <label for="respuesta">INTRODUCE EL MENSAJE DESCIFRADO (O PALABRA CLAVE):</label>
+        <label for="respuesta">INTRODUCE LA PALABRA DESCIFRADA:</label>
         <div class="input-group">
           <input 
             id="respuesta"
             type="text" 
             [(ngModel)]="respuestaUsuario" 
-            placeholder="Ej: LA CLAVE..."
+            placeholder="Ej: CLAVE..."
             (keyup.enter)="comprobarRespuesta()"
           />
           <button class="btn-gold" (click)="comprobarRespuesta()">VERIFICAR</button>

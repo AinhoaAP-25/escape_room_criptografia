@@ -17,14 +17,14 @@ export class PruebaGenevieve implements AfterViewInit {
   fase: 'intro' | 'reto' = 'intro';
 
   // Datos del reto de Cifrado Afín
-  mensajeCifrado = 'CD RCDUF FZGD KDOX CD JFZD';
+  mensajeCifrado = 'NQ';
   alfabeto = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
   claveA = 7;
   claveB = 3;
 
   // Herramienta interactiva de aritmética modular
   inversoProbado = 1;
-  letraSeleccionada = 2; // Por defecto 'C' (valor 2)
+  letraSeleccionada = 13; // Por defecto 'N' (valor 13)
 
   // Pistas progresivas
   pistas = [
@@ -114,8 +114,7 @@ export class PruebaGenevieve implements AfterViewInit {
   }
 
   irASiguientePrueba(): void {
-    const palabras = this.respuestaUsuario.trim().toUpperCase().split(/\s+/);
-    const fragmento = palabras[palabras.length - 1] || 'FRAGMENTO 3';
+    const fragmento = this.respuestaUsuario.trim().toUpperCase() || 'FRAGMENTO 3';
 
     this.progreso.completarNivel(3, fragmento);
 
