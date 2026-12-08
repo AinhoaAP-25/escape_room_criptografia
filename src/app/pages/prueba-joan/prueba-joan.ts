@@ -1,357 +1,229 @@
-
-import { Component } from '@angular/core';
+import { Component, AfterViewInit, ChangeDetectorRef } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
 import { ProgresoService } from '../../services/progreso';
 import { ValidadorService } from '../../services/validador';
-
-type Fase = 'intro' | 'aprendizaje' | 'mision';
+import gsap from 'gsap';
 
 @Component({
   selector: 'app-prueba-joan',
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './prueba-joan.html',
-  styleUrl: './prueba-joan.css'
+  styleUrls: ['./prueba-joan.css']
 })
-export class PruebaJoan {
+export class PruebaJoan implements AfterViewInit {
+  fase: 'intro' | 'reto' = 'intro';
 
-  fase: Fase = 'intro';
+  mensajeCifrado = '';
+  letrasCifradas: string[] = [];
+  alfabeto = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
-  alfabeto = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-
-  filasTeclado: string[] = [
-    'QWERTZUIO',
-    'ASDFGHJK',
-    'PYXCVBNML'
+  // Cableado histórico de rotores Enigma I y Reflector B
+  private readonly rotores = [
+    'EKMFLGDQVZNTOWYHXUSPAIBRCJ', // Rotor I (izquierdo)
+    'AJDKSIRUXBLHWTMCQGZNPYFVOE', // Rotor II (central)
+    'BDFHJLCPRTXVZNYEIWGAKMUSQO'  // Rotor III (derecho - avanza 1 paso por letra)
   ];
+  private readonly reflectorB = 'YRUHQSLDPXNGOKMIEBFZCWVJAT';
 
-  // Cableados históricos de Enigma I
-  rotores: Record<string, { cableado: string; muesca: number }> = {
-    I: {
-      cableado: 'EKMFLGDQVZNTOWYHXUSPAIBRCJ',
-      muesca: 16 // Q
-    },
-    II: {
-      cableado: 'AJDKSIRUXBLHWTMCQGZNPYFVOE',
-      muesca: 4 // E
-    },
-    III: {
-      cableado: 'BDFHJLCPRTXVZNYEIWGAKMUSQO',
-      muesca: 21 // V
+  // Posiciones de los rotores configuradas por el jugador (empieza en A - L - K para que deduzca la 'C')
+  posicionesRotores = [0, 11, 10]; 
+
+  ngOnInit(): void {
+    const palabraObjetivo = 'MENTES';
+    const claveInicial = [2, 11, 10]; 
+    const cifradas: string[] = [];
+
+    for (let i = 0; i < palabraObjetivo.length; i++) {
+      const pos = [...claveInicial];
+      for (let s = 0; s <= i; s++) {
+        pos[2] = (pos[2] + 1) % 26;
+        if (pos[2] === 0) {
+          pos[1] = (pos[1] + 1) % 26;
+          if (pos[1] === 0) pos[0] = (pos[0] + 1) % 26;
+        }
+      }
+
+      let c = palabraObjetivo.charCodeAt(i) - 65;
+      for (let r = 2; r >= 0; r--) {
+        const p = pos[r];
+        c = (this.rotores[r].charCodeAt((c + p) % 26) - 65 - p + 26) % 26;
+      }
+      c = this.reflectorB.charCodeAt(c) - 65;
+      for (let r = 0; r <= 2; r++) {
+        const p = pos[r];
+        const inv = this.rotores[r].indexOf(String.fromCharCode(((c + p) % 26) + 65));
+        c = (inv - p + 26) % 26;
+      }
+      cifradas.push(String.fromCharCode(c + 65));
     }
-  };
 
-  reflectorB = 'YRUHQSLDPXNGOKMIEBFZCWVJAT';
+    this.letrasCifradas = cifradas;
+    this.mensajeCifrado = cifradas.join('');
+  }
 
-  // Posiciones de izquierda a derecha
-  posiciones = [0, 0, 0];
-  primeraLetraProcesada = false;
-  ajusteInicialRealizado = false;
+  // Selector de qué letra del mensaje (índice 0..5) está probando ahora mismo
+  indiceLetraActual = 0;
 
-  // Configuración seleccionada para la misión
-  rotorIzquierdo = '';
-  rotorCentral = '';
-  rotorDerecho = '';
-  reflectorSeleccionado = '';
-  posicionInicial = '';
+  // Pistas progresivas
+  pistas = [
+    'Pista 1: Con una sola letra puede haber coincidencias casuales, por eso Joan Clarke usaba palabras probables (cribs) de varias letras: sabemos que F -> M (Paso 1).',
+    'Pista 2: Ve cambiando el Rotor 1 hasta encontrar una letra inicial con la que el Paso 1 da M y al pulsar el Paso 2 da E.',
+    'Pista 3: Deja los rotores fijos y pulsa del Paso 1 al Paso 6 para leer las 6 letras descifradas. Esa es la palabra que debes introducir para superar la prueba.'
+  ];
+  pistasDesbloqueadas = 0;
 
-  // Mensaje de entrenamiento
-  letraEntrada = '';
-  letraSalida = '';
-  mensajeEntrenamiento = '';
-
-  // Misión final
-  mensajeCifrado = 'PDEUDUHQYXKBRTMPPZAXYQEON';
-  mensajeDescifrado = '';
-  indiceMensaje = 0;
-  misionIniciada = false;
-  pruebaSuperada = false;
-
+  // Validación
+  respuestaUsuario = '';
   mensajeError = '';
-  mensajeSistema = 'Sistema preparado. Esperando una entrada.';
-  mostrarExplicacion = false;
+  pruebaSuperada = false;
 
   constructor(
     private router: Router,
     private progreso: ProgresoService,
-    private validador: ValidadorService
+    private validador: ValidadorService,
+    private cdr: ChangeDetectorRef
   ) {}
 
-  get posicionesTexto(): string[] {
-    return this.posiciones.map(posicion => this.alfabeto[posicion]);
+  ngAfterViewInit(): void {
+    gsap.from('.anim-in', {
+      y: 25,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.15,
+      ease: 'power3.out'
+    });
   }
 
-  get progresoMision(): number {
-    return (this.indiceMensaje / this.mensajeCifrado.length) * 100;
+  pasarAlReto(): void {
+    gsap.to('.dossier-card', {
+      opacity: 0,
+      y: -20,
+      duration: 0.4,
+      onComplete: () => {
+        this.fase = 'reto';
+        this.cdr.detectChanges();
+
+        gsap.from('.reto-anim', {
+          y: 20,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.12,
+          ease: 'power2.out'
+        });
+      }
+    });
   }
 
-  get misionTerminada(): boolean {
-    return this.indiceMensaje >= this.mensajeCifrado.length;
+  moverRotor(indiceRotor: number, delta: number): void {
+    this.posicionesRotores[indiceRotor] =
+      (this.posicionesRotores[indiceRotor] + delta + 26) % 26;
   }
 
-  empezarAprendizaje(): void {
-    this.fase = 'aprendizaje';
-    this.reiniciarMaquina();
+  seleccionarPaso(indice: number): void {
+    this.indiceLetraActual = indice;
   }
 
-  empezarMision(): void {
-    this.fase = 'mision';
-    this.reiniciarMaquina();
-    this.mensajeDescifrado = '';
-    this.indiceMensaje = 0;
-    this.misionIniciada = false;
-    this.pruebaSuperada = false;
-    this.mensajeError = '';
-  }
+  // Calcula en tiempo real el recorrido de la letra del paso seleccionado (1..6)
+  // sin descolocar la clave inicial elegida por el jugador
+  get trazaActual(): {
+    paso: number;
+    rotoresEnPaso: string;
+    entrada: string;
+    trasIda: string;
+    trasReflector: string;
+    salida: string;
+  } {
+    const paso = this.indiceLetraActual + 1;
+    const pos = [...this.posicionesRotores];
 
-  reiniciarMaquina(): void {
-    this.posiciones = [0, 0, 0];
-    this.letraEntrada = '';
-    this.letraSalida = '';
-    this.mensajeEntrenamiento = '';
-    this.mensajeSistema = 'Sistema preparado. Esperando una entrada.';
-    this.primeraLetraProcesada = false;
-    this.ajusteInicialRealizado = false;
-  }
-
-  volverAlInicio(): void {
-    this.fase = 'intro';
-  }
-
-  // Avance de los rotores antes de cada pulsación.
-  avanzarRotores(): void {
-    const muescaCentral = this.rotores['II'].muesca;
-    const muescaDerecha = this.rotores['III'].muesca;
-
-    // Mecanismo de doble paso de Enigma.
-    if (this.posiciones[1] === muescaCentral) {
-      this.posiciones[0] = (this.posiciones[0] + 1) % 26;
-      this.posiciones[1] = (this.posiciones[1] + 1) % 26;
-    } else if (this.posiciones[2] === muescaDerecha) {
-      this.posiciones[1] = (this.posiciones[1] + 1) % 26;
+    // Avanzamos el rotor derecho 'paso' veces desde la clave inicial configurada
+    for (let s = 0; s < paso; s++) {
+      pos[2] = (pos[2] + 1) % 26;
+      if (pos[2] === 0) {
+        pos[1] = (pos[1] + 1) % 26;
+        if (pos[1] === 0) {
+          pos[0] = (pos[0] + 1) % 26;
+        }
+      }
     }
 
-    this.posiciones[2] = (this.posiciones[2] + 1) % 26;
-  }
+    const entrada = this.letrasCifradas[this.indiceLetraActual];
+    let c = entrada.charCodeAt(0) - 65;
 
-  // Transformación de una letra mediante Enigma.
-  transformarLetra(letra: string): string {
-    let valor = this.alfabeto.indexOf(letra.toUpperCase());
-
-    if (valor < 0) {
-      return '';
+    // Ida por los 3 rotores
+    for (let r = 2; r >= 0; r--) {
+      const p = pos[r];
+      const ent = (c + p) % 26;
+      const cable = this.rotores[r].charCodeAt(ent) - 65;
+      c = (cable - p + 26) % 26;
     }
+    const trasIda = String.fromCharCode(c + 65);
 
-    this.avanzarRotores();
+    // Reflector
+    c = this.reflectorB.charCodeAt(c) - 65;
+    const trasReflector = String.fromCharCode(c + 65);
 
-    const orden = [
-      { nombre: 'III', posicion: this.posiciones[2] },
-      { nombre: 'II', posicion: this.posiciones[1] },
-      { nombre: 'I', posicion: this.posiciones[0] }
-    ];
-
-    // Ida: de derecha a izquierda.
-    for (const rotor of orden) {
-      const cableado = this.rotores[rotor.nombre].cableado;
-      valor = this.alfabeto.indexOf(
-        cableado[(valor + rotor.posicion) % 26]
-      );
-      valor = (valor - rotor.posicion + 26) % 26;
+    // Vuelta inversa por los 3 rotores
+    for (let r = 0; r <= 2; r++) {
+      const p = pos[r];
+      const ent = (c + p) % 26;
+      const inv = this.rotores[r].indexOf(String.fromCharCode(ent + 65));
+      c = (inv - p + 26) % 26;
     }
+    const salida = String.fromCharCode(c + 65);
 
-    // Reflector B.
-    valor = this.alfabeto.indexOf(this.reflectorB[valor]);
-
-    // Vuelta: de izquierda a derecha.
-    const ordenVuelta = [
-      { nombre: 'I', posicion: this.posiciones[0] },
-      { nombre: 'II', posicion: this.posiciones[1] },
-      { nombre: 'III', posicion: this.posiciones[2] }
-    ];
-
-    for (const rotor of ordenVuelta) {
-      const cableado = this.rotores[rotor.nombre].cableado;
-      const indice = (valor + rotor.posicion) % 26;
-      valor = (cableado.indexOf(this.alfabeto[indice]) - rotor.posicion + 26) % 26;
-    }
-
-    return this.alfabeto[valor];
+    return {
+      paso,
+      rotoresEnPaso: `${this.alfabeto[pos[0]]}-${this.alfabeto[pos[1]]}-${this.alfabeto[pos[2]]}`,
+      entrada,
+      trasIda,
+      trasReflector,
+      salida
+    };
   }
 
-  
-  pulsarTecla(letra: string): void {
-
-  // FASE DE APRENDIZAJE
-  if (this.fase === 'aprendizaje') {
-
-    // En el aprendizaje sí avanzamos automáticamente.
-    this.avanzarRotores();
-
-    this.letraEntrada = letra;
-    this.letraSalida = this.transformarLetra(letra);
-    this.mensajeEntrenamiento += this.letraSalida;
-
-    this.mensajeSistema =
-      `Has pulsado ${letra}. La máquina ha devuelto ${this.letraSalida}.`;
-
-    return;
-  }
-
-  // FASE DE MISIÓN
-  if (
-    this.fase !== 'mision' ||
-    !this.misionIniciada ||
-    this.misionTerminada ||
-    this.pruebaSuperada
-  ) {
-    return;
-  }
-
-  // Comprobamos que se introduce la siguiente letra interceptada.
-  const letraEsperada = this.mensajeCifrado[this.indiceMensaje];
-
-  if (letra !== letraEsperada) {
-    this.mensajeError =
-      'Esa no es la siguiente letra del mensaje interceptado.';
-
-    return;
-  }
-
-  this.mensajeError = '';
-
-  // A partir de la segunda letra, los rotores avanzan automáticamente.
-  // La primera letra utiliza la posición que haya preparado el participante.
-  if (this.primeraLetraProcesada) {
-    this.avanzarRotores();
-  }
-
-  this.letraEntrada = letra;
-  this.letraSalida = this.transformarLetra(letra);
-
-  this.mensajeDescifrado += this.letraSalida;
-  this.indiceMensaje++;
-
-  this.primeraLetraProcesada = true;
-
-  this.mensajeSistema =
-    `Letra ${this.indiceMensaje} de ${this.mensajeCifrado.length} procesada.`;
-
-  if (this.misionTerminada) {
-    this.finalizarMision();
-  }
-}
-
-
-  borrarEntrenamiento(): void {
-    this.reiniciarMaquina();
-  }
-
-  comprobarConfiguracion(): void {
-    this.mensajeError = '';
-
-    const configuracionCorrecta =
-      this.rotorIzquierdo === 'I' &&
-      this.rotorCentral === 'II' &&
-      this.rotorDerecho === 'III' &&
-      this.reflectorSeleccionado === 'B' &&
-      this.posicionInicial.trim().toUpperCase() === 'AAA';
-
-    if (!configuracionCorrecta) {
-      this.mensajeError =
-        'La configuración no es correcta. Revisa el orden de los rotores, el reflector y la posición inicial.';
-      return;
-    }
-
-    this.posiciones = [0, 0, 0];
-    this.primeraLetraProcesada = false;
-    this.ajusteInicialRealizado = false;  
-    this.indiceMensaje = 0;
-    this.mensajeDescifrado = '';
-    this.misionIniciada = true;
-    this.mensajeSistema =
-      'Configuración aceptada. Puedes comenzar a procesar el mensaje.';
-  }
-
-  procesarSiguienteLetra(): void {
-    if (!this.misionIniciada || this.misionTerminada) {
-      return;
-    }
-
-    const letra = this.mensajeCifrado[this.indiceMensaje];
-    const resultado = this.transformarLetra(letra);
-
-    this.mensajeDescifrado += resultado;
-    this.indiceMensaje++;
-
-    this.mensajeSistema =
-      `Letra ${this.indiceMensaje} de ${this.mensajeCifrado.length} procesada.`;
-
-    if (this.misionTerminada) {
-      this.finalizarMision();
+  pedirPista(): void {
+    if (this.pistasDesbloqueadas < this.pistas.length) {
+      this.pistasDesbloqueadas++;
     }
   }
 
-  
-  finalizarMision(): void {
-    const mensajeConEspacios =
-      this.mensajeDescifrado === 'LACRIPTOGRAFIAABREPUERTAS'
-        ? 'LA CRIPTOGRAFIA ABRE PUERTAS'
-        : this.mensajeDescifrado;
+  comprobarRespuesta(): void {
+    const esCorrecta = this.validador.verificarRespuesta(5, this.respuestaUsuario);
 
-    const respuestaCorrecta =
-      this.validador.verificarRespuesta(5, mensajeConEspacios);
-
-    if (respuestaCorrecta) {
+    if (esCorrecta) {
+      this.mensajeError = '';
       this.pruebaSuperada = true;
-      this.mensajeSistema =
-        'Mensaje recuperado. Has comprendido el funcionamiento de Enigma.';
+      this.cdr.detectChanges();
+
+      gsap.from('.success-banner', {
+        scale: 0.9,
+        opacity: 0,
+        duration: 0.5,
+        ease: 'back.out(1.5)'
+      });
     } else {
       this.mensajeError =
-        'El mensaje obtenido no coincide con la solución esperada. Revisa la configuración de la máquina.';
+        'Palabra incorrecta. Busca la posición del Rotor 1 donde Paso 1 (Q) -> M y Paso 2 (U) -> E.';
+      this.cdr.detectChanges();
+      gsap.fromTo('.error-msg', { x: -8 }, { x: 0, duration: 0.3, ease: 'elastic.out(1, 0.3)' });
     }
-  }
-
-
-  reiniciarMision(): void {
-    this.posiciones = [0, 0, 0];
-    this.mensajeDescifrado = '';
-    this.indiceMensaje = 0;
-    this.misionIniciada = false;
-    this.pruebaSuperada = false;
-    this.mensajeError = '';
-    this.mensajeSistema = 'Sistema preparado. Esperando configuración.';
-  }
-
-  pedirExplicacion(): void {
-    this.mostrarExplicacion = !this.mostrarExplicacion;
   }
 
   irASiguientePrueba(): void {
-    this.progreso.completarNivel(5, 'PUERTAS');
-    this.router.navigate(['/final']);
-  }
+    const fragmento = this.respuestaUsuario.trim().toUpperCase() || 'FRAGMENTO 5';
 
-  avanzarRotorInicial(): void {
+    this.progreso.completarNivel(5, fragmento);
 
-    // Solo se permite antes de introducir la primera letra.
-    if (
-      this.fase !== 'mision' ||
-      !this.misionIniciada ||
-      this.indiceMensaje > 0 ||
-      this.ajusteInicialRealizado
-    ) {
-      return;
-    }
-
-    // Avanzamos únicamente el rotor derecho.
-    this.posiciones[2] = (this.posiciones[2] + 1) % 26;
-
-    this.ajusteInicialRealizado = true;
-
-    this.mensajeSistema =
-      'Rotor derecho avanzado. La máquina está preparada en AAB.';
+    gsap.to('.page-container', {
+      opacity: 0,
+      duration: 0.5,
+      onComplete: () => {
+        this.router.navigate(['/mapa']);
+      }
+    });
   }
 }
-
