@@ -23,9 +23,9 @@ export class PruebaElizebeth implements AfterViewInit {
 
   // Pistas progresivas
   pistas = [
-    'Pista 1: En el alfabeto inglés (A=0, B=1, ..., Z=25), la letra E ocupa la posición 4 y la letra J ocupa la posición 9.',
-    'Pista 2: Usa la fórmula C(x) = (x + k) mod 26 con esas dos posiciones para despejar cuánto vale el desplazamiento k.',
-    'Pista 3: Ajusta la rueda virtual con el valor de k que hayas calculado y busca cada letra del mensaje cifrado en el anillo blanco para leer su original en el anillo dorado.'
+    'Pista 1: Para encontrar el inverso multiplicativo de a = 7 módulo 26, busca un número x tal que (7 · x) mod 26 = 1.',
+    'Pista 2: Es decir, buscas un múltiplo de 7 que al dividirlo entre 26 deje resto 1 (es decir, de la forma 26·k + 1, como 27, 53, 79, 105...). Usa el buscador de inverso de la derecha hasta que el resultado sea 1.',
+    'Pista 3: Una vez tengas el valor correcto de a⁻¹ en el paso 1, selecciona cada letra del mensaje cifrado en el paso 2 para obtener su letra original.'
   ];
   pistasDesbloqueadas = 0;
 
