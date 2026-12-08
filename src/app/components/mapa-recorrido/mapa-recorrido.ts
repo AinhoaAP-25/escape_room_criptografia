@@ -83,6 +83,17 @@ export class MapaRecorrido implements AfterViewInit {
       stagger: 0.12,
       ease: 'back.out(1.7)'
     });
+
+    if (this.progreso.nivelActual > 5) {
+      gsap.from('.final-banner', {
+        y: 30,
+        opacity: 0,
+        scale: 0.96,
+        duration: 0.7,
+        delay: 0.4,
+        ease: 'power3.out'
+      });
+    }
   }
 
   estadoPunto(id: number): 'completado' | 'activo' | 'bloqueado' {
@@ -105,7 +116,15 @@ export class MapaRecorrido implements AfterViewInit {
   }
 
   irAlFinal(): void {
-    this.router.navigate(['/final']);
+    gsap.to('.map-screen', {
+      opacity: 0,
+      scale: 1.04,
+      duration: 0.5,
+      ease: 'power2.inOut',
+      onComplete: () => {
+        this.router.navigate(['/final']);
+      }
+    });
   }
 
   reiniciarPartida(): void {

@@ -80,8 +80,19 @@
   </section>
 
   <!-- Botón final cuando se superan las 5 pruebas -->
-  <div class="final-banner" *ngIf="progreso.nivelActual > 5">
+  <!-- Consola de desbloqueo final cuando se superan las 5 pruebas -->
+  <section class="final-banner" *ngIf="progreso.nivelActual > 5">
+    <div class="banner-corners"></div>
+
     <h2>¡TODOS LOS SECTORES HAN SIDO DESPEJADOS!</h2>
-    <button class="btn-gold" (click)="irAlFinal()">ABRIR ARCHIVO SECRETO FINAL &rarr;</button>
-  </div>
+
+    <p class="banner-sub">
+      Has interceptado y descifrado las cinco palabras clave. El acceso a la bóveda central está habilitado.
+    </p>
+
+    <button class="btn-epic-final" (click)="irAlFinal()">
+      <span>ACCEDER AL ARCHIVO SECRETO FINAL</span>
+      <span class="arrow">&rarr;</span>
+    </button>
+  </section>
 </main>

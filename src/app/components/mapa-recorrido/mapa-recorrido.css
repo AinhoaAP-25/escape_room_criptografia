@@ -189,12 +189,133 @@
   color: #a3a8a5;
 }
 
+/* Consola épica de desbloqueo final */
 .final-banner {
+  position: relative;
   margin-top: 1.5rem;
   text-align: center;
-  background: #161715;
+  background: radial-gradient(circle at center, rgba(197, 160, 89, 0.14) 0%, #121412 75%);
   border: 1px solid #c5a059;
-  padding: 1.5rem;
+  border-top: 3px solid #c5a059;
+  border-bottom: 3px solid #c5a059;
+  padding: 1.8rem 2rem;
+  box-shadow: 0 0 40px rgba(197, 160, 89, 0.18), inset 0 0 30px rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+}
+
+.alert-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(76, 175, 80, 0.12);
+  border: 1px solid rgba(76, 175, 80, 0.45);
+  color: #81c784;
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  padding: 0.25rem 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.blink-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #4caf50;
+  box-shadow: 0 0 8px #4caf50;
+  animation: statusBlink 1.2s infinite ease-in-out;
+}
+
+@keyframes statusBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.final-banner h2 {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  letter-spacing: 2.5px;
+  color: #ffffff;
+  margin: 0.2rem 0 0.5rem;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+}
+
+.banner-sub {
+  color: #c9c6bc;
+  font-size: 0.92rem;
+  margin: 0 auto 1.1rem;
+  max-width: 650px;
+}
+
+.recovered-chips {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.4rem;
+}
+
+.recovered-chips .chip {
+  background: #1b1a16;
+  border: 1px solid #c5a059;
+  color: #f4f1ea;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.88rem;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+.recovered-chips .chip small {
+  color: #c5a059;
+  margin-right: 0.35rem;
+}
+
+.btn-epic-final {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: linear-gradient(135deg, #d8b467 0%, #b58d3d 100%);
+  color: #0b0d0c;
+  border: 1px solid #fff3d1;
+  padding: 1rem 2.3rem;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 2px;
+  cursor: pointer;
+  box-shadow: 0 0 25px rgba(197, 160, 89, 0.45);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+  overflow: hidden;
+}
+
+.btn-epic-final::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-epic-final:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 0 38px rgba(197, 160, 89, 0.75);
+  filter: brightness(1.06);
+}
+
+.btn-epic-final:hover::before {
+  left: 140%;
+}
+
+.btn-epic-final .arrow {
+  font-size: 1.3rem;
+  transition: transform 0.22s ease;
+}
+
+.btn-epic-final:hover .arrow {
+  transform: translateX(5px);
 }
 
 .btn-gold {
