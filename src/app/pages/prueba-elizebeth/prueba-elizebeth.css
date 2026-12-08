@@ -438,3 +438,92 @@
   width: 440px;
   height: 440px;
 }
+
+@media (max-width: 600px) {
+  .page-container {
+    min-height: 100svh;
+    padding: 1rem 0.8rem 2rem;
+  }
+
+  .top-bar {
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-items: flex-start;
+    font-size: 0.7rem;
+    letter-spacing: 0.8px;
+  }
+
+  .badge-mission {
+    overflow-wrap: anywhere;
+  }
+
+  .progress-indicator {
+    font-size: 0.68rem;
+  }
+
+  .puzzle-layout {
+    width: 100%;
+    min-width: 0;
+    gap: 1rem;
+  }
+
+  .panel-info,
+  .panel-interactive {
+    min-width: 0;
+    padding: 1.2rem;
+  }
+
+  .panel-info h2,
+  .panel-interactive h3 {
+    font-size: 1.4rem;
+  }
+
+  .formula-box {
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    overflow-wrap: anywhere;
+  }
+
+  .intercepted-box {
+    padding: 0.8rem;
+  }
+
+  .cipher-text {
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    overflow-wrap: anywhere;
+  }
+
+  .wheel-header,
+  .wheel-actions {
+    flex-wrap: wrap;
+  }
+
+  .wheel-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .wheel-container {
+    min-width: 0;
+  }
+
+  .caesar-svg,
+  .caesar-svg.expanded {
+    width: 100%;
+    height: auto;
+  }
+
+  .success-banner .btn-gold {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .input-group {
+    flex-direction: column;
+  }
+
+  .input-group .btn-gold {
+    width: 100%;
+  }
+}
