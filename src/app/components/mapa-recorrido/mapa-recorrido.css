@@ -208,3 +208,28 @@
   cursor: pointer;
   margin-top: 0.8rem;
 }
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.btn-reset {
+  background: transparent;
+  border: 1px solid #9e2a2b;
+  color: #e05252;
+  padding: 0.65rem 1rem;
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.85rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-reset:hover {
+  background: #9e2a2b;
+  color: #ffffff;
+}

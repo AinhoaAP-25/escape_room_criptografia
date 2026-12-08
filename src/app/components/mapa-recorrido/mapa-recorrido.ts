@@ -107,4 +107,10 @@ export class MapaRecorrido implements AfterViewInit {
   irAlFinal(): void {
     this.router.navigate(['/final']);
   }
+
+  reiniciarPartida(): void {
+    this.progreso.reiniciar();
+    this.router.navigate(['/']);
+  }
+  
 }
