@@ -393,3 +393,48 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+.wheel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.wheel-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.zoom-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: #0d0e0d;
+  border: 1px solid #c5a059;
+  color: #c5a059;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.zoom-icon-btn:hover {
+  background: #c5a059;
+  color: #0b0d0c;
+}
+
+.caesar-svg {
+  width: 280px;
+  height: 280px;
+  max-width: 100%;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.8));
+  transition: width 0.25s ease, height 0.25s ease;
+}
+
+.caesar-svg.expanded {
+  width: 440px;
+  height: 440px;
+}

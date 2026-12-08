@@ -24,8 +24,8 @@ export class PruebaElizebeth implements AfterViewInit {
   // Pistas progresivas
   pistas = [
     'Pista 1: En el alfabeto inglés (A=0, B=1, ..., Z=25), la letra E ocupa la posición 4 y la letra J ocupa la posición 9.',
-    'Pista 2: Si C(x) = (x + k) mod 26 y la E (4) se transforma en J (9), entonces el desplazamiento es k = 9 - 4 = 5.',
-    'Pista 3: Gira la rueda virtual hasta k = 5 y busca cada letra del mensaje cifrado en el anillo exterior/cifrado para leer su letra original.'
+    'Pista 2: Usa la fórmula C(x) = (x + k) mod 26 con esas dos posiciones para despejar cuánto vale el desplazamiento k.',
+    'Pista 3: Ajusta la rueda virtual con el valor de k que hayas calculado y busca cada letra del mensaje cifrado en el anillo blanco para leer su original en el anillo dorado.'
   ];
   pistasDesbloqueadas = 0;
 
@@ -124,5 +124,11 @@ export class PruebaElizebeth implements AfterViewInit {
         this.router.navigate(['/mapa']);
       }
     });
+  }
+
+  ruedaAmpliada = false;
+
+  alternarZoomRueda(): void {
+    this.ruedaAmpliada = !this.ruedaAmpliada;
   }
 }
