@@ -1,48 +1,149 @@
-
 <main class="final-container">
   <div class="tactical-grid"></div>
   <div class="vignette"></div>
 
-  <section class="dossier-wrapper">
-    <article class="dossier-paper">
+  <!-- FASE 1: TABLERO DE POST-ITS -->
+  <section *ngIf="!misionCompletada" class="dossier-wrapper board-stage">
+    <article class="dossier-paper board-wide">
 
-      <div class="stamp">DESCLASIFICADO</div>
+      <div class="stamp">CONFIDENCIAL</div>
 
       <header class="dossier-header">
         <span class="dossier-code">EXPEDIENTE Nº 1945-FINAL</span>
-        <h2>ARCHIVO DESCLASIFICADO</h2>
+        <h2>TABLERO DE DEDUCCIÓN FINAL</h2>
       </header>
 
       <div class="dossier-body">
-
-        <h1 class="final-title">MISIÓN COMPLETADA</h1>
-
-        <p>
-          Has conseguido recuperar los cinco archivos históricos
-          y reconstruir los mensajes ocultos.
+        <p class="board-intro">
+          Has reunido las cinco notas con las contraseñas de cada criptoanalista.
+          <strong>Arrastra cada post-it a su posición</strong> (o selecciónalo y pulsa un hueco)
+          para poner las palabras en orden y formar la frase maestra:
         </p>
 
-        <p>
-          Gracias a tu ingenio y a tus conocimientos de criptografía,
-          has superado todos los sistemas de cifrado y reunido los
-          fragmentos necesarios para acceder al último documento.
-        </p>
+        <!-- ZONA SUPERIOR: 5 HUECOS DONDE COLOCAR LOS POST-ITS -->
+        <div class="cork-board">
+          <span class="board-label">ORDENA LOS POST-ITS PARA FORMAR LA FRASE:</span>
 
-        <div class="mission-brief">
-          <p><strong>CONTRASEÑA FINAL:</strong></p>
-          <h3>[PENDIENTE]</h3>
+          <div class="slots-row">
+            <div
+              *ngFor="let hueco of huecos; let i = index"
+              class="postit-slot"
+              [class.has-note]="hueco !== null"
+              [class.target-ready]="postItSeleccionado !== null && hueco === null"
+              (dragover)="permitirSoltar($event)"
+              (drop)="soltarEnHueco(i, $event)"
+              (click)="pulsarHueco(i)"
+              title="Arrastra aquí un post-it o pulsa para quitar"
+            >
+              <span class="slot-number">0{{ i + 1 }}</span>
 
-          <p><strong>MENSAJE RECUPERADO:</strong></p>
-          <h3>[PENDIENTE]</h3>
+              <div
+                *ngIf="hueco"
+                class="postit placed-note"
+                draggable="true"
+                (dragstart)="iniciarArrastre(hueco)"
+              >
+                <span class="pin"></span>
+                <small class="note-tag">{{ hueco.archivo }}</small>
+                <strong class="note-word">{{ hueco.palabra }}</strong>
+              </div>
+
+              <span *ngIf="!hueco" class="slot-placeholder">SOLTAR NOTA</span>
+            </div>
+          </div>
         </div>
 
+        <!-- ZONA INFERIOR: POST-ITS DESORDENADOS -->
+        <div class="notes-pool">
+          <span class="board-label">NOTAS RECUPERADAS DE LAS PRUEBAS:</span>
+
+          <div class="postits-grid">
+            <div
+              *ngFor="let nota of postIts"
+              class="postit"
+              [class.used]="estaColocado(nota)"
+              [class.selected]="postItSeleccionado?.id === nota.id"
+              [style.transform]="'rotate(' + nota.rotacion + 'deg)'"
+              [attr.draggable]="!estaColocado(nota)"
+              (dragstart)="iniciarArrastre(nota)"
+              (click)="pulsarPostIt(nota)"
+            >
+              <span class="pin"></span>
+              <small class="note-tag">{{ nota.archivo }}</small>
+              <strong class="note-word">{{ nota.palabra }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <p class="error-msg" *ngIf="mensajeError">{{ mensajeError }}</p>
+
+        <footer class="dossier-footer">
+          <button class="btn-outline" (click)="limpiarTablero()">
+            DEVOLVER POST-ITS
+          </button>
+
+          <button class="btn-action" (click)="verificarOrden()">
+            COMPROBAR FRASE
+          </button>
+        </footer>
+      </div>
+    </article>
+  </section>
+
+  <!-- FASE 2: CIERRE ÉPICO (BÓVEDA DESCLASIFICADA + HILO DE EVIDENCIAS) -->
+  <section *ngIf="misionCompletada" class="dossier-wrapper">
+    <article class="epic-vault">
+
+      <div class="epic-stamp">ACCESO CONCEDIDO</div>
+
+      <header class="epic-header">
+        <span class="status-pill">&#9679; TRANSMISIÓN INTERCEPTADA Y DESCIFRADA AL 100%</span>
+        <h1>OPERACIÓN COMPLETADA</h1>
+      </header>
+      
+      <!-- 1. Los 5 post-its ya ordenados formando la sentencia maestra -->
+      <div class="ordered-postits-strip">
+        <div
+          *ngFor="let nota of huecos; let i = index"
+          class="postit hero-postit"
+          [style.transform]="'rotate(' + (i % 2 === 0 ? -1.5 : 1.5) + 'deg)'"
+        >
+          <span class="pin"></span>
+          <small class="note-tag">{{ nota?.archivo }}</small>
+          <strong class="note-word">{{ nota?.palabra }}</strong>
+        </div>
       </div>
 
-      <footer class="dossier-footer">
-        <p class="ready-text">FIN DE LA TRANSMISIÓN</p>
+      <!-- 2. Caja luminosa con la frase descifrada en tiempo real -->
+      <div class="master-cipher-box">
+        <span class="cipher-label">MENSAJE MAESTRO RECONSTRUIDO</span>
+        <div class="cipher-reveal">{{ mensajeAnimado || fraseFormada }}</div>
+        <p class="cipher-sub">
+          Cinco sistemas históricos vulnerados. Cinco mentes brillantes que cambiaron la historia de la criptografía.
+        </p>
+      </div>
+
+      <!-- 3. Dossier de las 5 criptoanalistas -->
+      <div class="agents-grid">
+        <div class="agent-card" *ngFor="let exp of expedientes">
+          <div class="agent-top">
+            <span class="agent-num">ARCHIVO {{ exp.codigo }}</span>
+            <span class="agent-key">{{ exp.palabra }}</span>
+          </div>
+          <h3>{{ exp.nombre }}</h3>
+          <span class="agent-method">{{ exp.cifrado }}</span>
+          <p>{{ exp.hito }}</p>
+        </div>
+      </div>
+
+      <footer class="epic-footer">
+        <div class="transmission-end">
+          <span>CÓDIGO DE CIERRE: <strong>1945-BLETCHLEY-PURPLE</strong></span>
+          <small>TODOS LOS ARCHIVOS HAN SIDO ASEGURADOS</small>
+        </div>
 
         <button class="btn-action" (click)="reiniciarJuego()">
-          VOLVER A EMPEZAR
+          REINICIAR MISIÓN &rarr;
         </button>
       </footer>
 

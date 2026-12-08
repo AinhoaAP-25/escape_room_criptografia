@@ -80,6 +80,9 @@ export class ValidadorService {
       5: [
         [4, 12, 7, 29, 12, 26]
       ],
+      6: [
+        [10, 0, 7, 10, 6, 105, 4, 12, 7, 29, 12, 26, 105, 25, 27, 6, 29, 12, 14, 12, 7, 105, 28, 7, 105, 4, 12, 7, 26, 8, 3, 12]
+      ]
     };
 
     const codigosUsuario = Array.from(texto).map(c => c.charCodeAt(0) ^ clave);
