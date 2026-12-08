@@ -540,6 +540,31 @@
     overflow-wrap: anywhere;
   }
 
+  .signal-trace,
+  .trace-flow {
+    min-width: 0;
+  }
+
+  .trace-flow {
+    gap: 0.15rem;
+  }
+
+  .trace-node {
+    min-width: 0;
+    padding: 0.3rem 0.1rem;
+  }
+
+  .trace-node small {
+    font-size: 0.52rem;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .trace-arrow {
+    flex: 0 0 auto;
+    font-size: 0.85rem;
+  }
+
   .input-group {
     flex-direction: column;
   }
