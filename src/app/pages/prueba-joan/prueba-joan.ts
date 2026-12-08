@@ -69,8 +69,8 @@ export class PruebaJoan implements AfterViewInit {
 
   // Pistas progresivas
   pistas = [
-    'Pista 1: Con una sola letra puede haber coincidencias casuales, por eso Joan Clarke usaba palabras probables (cribs) de varias letras: sabemos que F -> M (Paso 1).',
-    'Pista 2: Ve cambiando el Rotor 1 hasta encontrar una letra inicial con la que el Paso 1 da M y al pulsar el Paso 2 da E.',
+    'Pista 1: Con una sola letra puede haber coincidencias casuales, por eso Joan Clarke usaba palabras probables (cribs) de varias letras: sabemos que Z -> E (Paso 2).',
+    'Pista 2: Prueba distintas posiciones iniciales en el Rotor 1 y comprueba en cada intento si el Paso 2 transforma la Z en E y si el Paso 1 produce una primera letra coherente en español.',
     'Pista 3: Deja los rotores fijos y pulsa del Paso 1 al Paso 6 para leer las 6 letras descifradas. Esa es la palabra que debes introducir para superar la prueba.'
   ];
   pistasDesbloqueadas = 0;
