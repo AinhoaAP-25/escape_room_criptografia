@@ -23,9 +23,9 @@ export class PruebaElizebeth implements AfterViewInit {
 
   // Pistas progresivas
   pistas = [
-    'Pista 1: Busca un número entero k (entre 1 y 25) tal que al multiplicar 21 · k y dividir entre 26 el resto sea 1.',
-    'Pista 2: Prueba múltiplos de 26 más 1 (27, 53, 79, 105...) hasta encontrar uno que sea divisible exactamente entre 21.',
-    'Pista 3: El cociente de esa división exacta te da el valor de k. Pon ese número en la rueda virtual y lee las letras de HNSHT en el anillo dorado.'
+    'Pista 1: En el alfabeto inglés (A=0, B=1, ..., Z=25), la letra E ocupa la posición 4 y la letra J ocupa la posición 9.',
+    'Pista 2: Sustituye ambas posiciones en la fórmula C(x) = (x + k) mod 26 para calcular cuántas posiciones (k) se ha desplazado el alfabeto.',
+    'Pista 3: Ajusta la rueda virtual con el valor de k que hayas obtenido y busca cada letra de HNSHT en el anillo blanco para leer su letra original en el anillo dorado.'
   ];
   pistasDesbloqueadas = 0;
 
@@ -106,7 +106,7 @@ export class PruebaElizebeth implements AfterViewInit {
         ease: 'back.out(1.5)'
       });
     } else {
-      this.mensajeError = 'El código introducido no es correcto. Calcula el desplazamiento k entre E y J y retrocede k posiciones.';
+      this.mensajeError = 'El código introducido no es correcto. Calcula el desplazamiento k entre E y J y ajusta la rueda virtual.';
       this.cdr.detectChanges();
       gsap.fromTo('.error-msg', { x: -8 }, { x: 0, duration: 0.3, ease: 'elastic.out(1, 0.3)' });
     }

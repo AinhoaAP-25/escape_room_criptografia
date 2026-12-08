@@ -48,9 +48,8 @@
     <div class="panel-info reto-anim">
       <h2>CIFRADO DE CÉSAR</h2>
       <p class="instruction">
-        La transmisión se ha protegido combinando un desplazamiento César con una clave multiplicativa 
-        <strong>a = 21</strong> en el alfabeto inglés de 26 letras (sin Ñ). Para obtener el desplazamiento 
-        <strong>k</strong> que desbloquea la rueda, debes calcular el <strong>inverso modular de a</strong>:
+        El mensaje interceptado se ha codificado sustituyendo cada letra original <em>(x)</em> por otra situada 
+        <strong>k posiciones más adelante</strong> en el alfabeto inglés de 26 letras (sin Ñ):
       </p>
 
       <div class="formula-box">
@@ -60,6 +59,11 @@
       <div class="intercepted-box">
         <span class="label">MENSAJE INTERCEPTADO:</span>
         <div class="cipher-text">{{ mensajeCifrado }}</div>
+        <p class="freq-clue">
+          <strong>Análisis de frecuencias:</strong> La letra <strong>E</strong> es una de las más habituales 
+          en castellano. En este cifrado, dicha letra ha sido sustituida por la <strong>J</strong>. 
+          Utiliza esta referencia para determinar el desplazamiento <strong>k</strong>.
+        </p>
       </div>
 
       <!-- Sistema de 3 pistas -->
