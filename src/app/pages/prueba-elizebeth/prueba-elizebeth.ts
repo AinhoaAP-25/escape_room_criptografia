@@ -23,9 +23,9 @@ export class PruebaElizebeth implements AfterViewInit {
 
   // Pistas progresivas
   pistas = [
-    'Pista 1: Para encontrar el inverso multiplicativo de a = 7 módulo 26, busca un número x tal que (7 · x) mod 26 = 1.',
-    'Pista 2: Es decir, buscas un múltiplo de 7 que al dividirlo entre 26 deje resto 1 (es decir, de la forma 26·k + 1, como 27, 53, 79, 105...). Usa el buscador de inverso de la derecha hasta que el resultado sea 1.',
-    'Pista 3: Una vez tengas el valor correcto de a⁻¹ en el paso 1, selecciona cada letra del mensaje cifrado en el paso 2 para obtener su letra original.'
+    'Pista 1: Busca un número entero k (entre 1 y 25) tal que al multiplicar 21 · k y dividir entre 26 el resto sea 1.',
+    'Pista 2: Prueba múltiplos de 26 más 1 (27, 53, 79, 105...) hasta encontrar uno que sea divisible exactamente entre 21.',
+    'Pista 3: El cociente de esa división exacta te da el valor de k. Pon ese número en la rueda virtual y lee las letras de HNSHT en el anillo dorado.'
   ];
   pistasDesbloqueadas = 0;
 
