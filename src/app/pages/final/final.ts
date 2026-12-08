@@ -247,7 +247,6 @@ export class Final implements OnInit {
 
     gsap.from('.hero-postit', {
       y: -30,
-      opacity: 0,
       scale: 0.85,
       duration: 0.5,
       stagger: 0.1,

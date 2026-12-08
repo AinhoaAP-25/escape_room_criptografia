@@ -68,3 +68,18 @@
   color: #dfb96e;
   border-bottom-color: #dfb96e;
 }
+
+@media (max-width: 600px) {
+  .global-footer {
+    padding: 0.75rem 1rem;
+    font-size: 0.72rem;
+  }
+
+  .footer-inner {
+    gap: 0.6rem;
+  }
+
+  .footer-text {
+    overflow-wrap: anywhere;
+  }
+}

@@ -174,3 +174,72 @@
   color: #c5a059;
   margin: 0;
 }
+
+@media (max-width: 600px) {
+  .home-container {
+    min-height: 100svh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 1.5rem 0;
+  }
+
+  .hero-content {
+    width: 100%;
+    padding: 1.25rem;
+  }
+
+  .classification-badge {
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+  }
+
+  .main-title {
+    font-size: clamp(2rem, 11vw, 3.2rem);
+    letter-spacing: 1px;
+    overflow-wrap: anywhere;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .btn-primary,
+  .btn-action {
+    width: min(100%, 22rem);
+    padding: 0.9rem 1rem;
+    font-size: 1rem;
+  }
+
+  .dossier-wrapper {
+    width: 100%;
+    padding: 1rem;
+  }
+
+  .dossier-paper {
+    padding: 4rem 1.2rem 1.5rem;
+  }
+
+  .dossier-code {
+    font-size: 0.72rem;
+    overflow-wrap: anywhere;
+  }
+
+  .dossier-header h2 {
+    font-size: 1.45rem;
+  }
+
+  .dossier-body p {
+    font-size: 0.95rem;
+  }
+
+  .dossier-footer {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .dossier-footer .btn-action {
+    width: 100%;
+  }
+}

@@ -446,25 +446,84 @@
   }
 
   .top-bar {
-    gap: 0.8rem;
+    align-items: flex-start;
+    gap: 0.65rem;
     font-size: 0.7rem;
     flex-wrap: wrap;
+    letter-spacing: 0.8px;
   }
 
-  .dossier-card,
-  .panel-info,
-  .panel-interactive {
-    padding: 1.2rem;
+  .badge-mission {
+    overflow-wrap: anywhere;
+  }
+
+  .progress-indicator {
+    font-size: 0.68rem;
+  }
+
+  .content-wrapper {
+    min-height: 0;
+    align-items: flex-start;
+    padding: 1rem 0;
+  }
+
+  .dossier-card {
+    width: 100%;
+    padding: 4rem 1.2rem 1.5rem;
+  }
+
+  .stamp {
+    top: 1rem;
+    right: 1rem;
+    font-size: 0.7rem;
+  }
+
+  .dossier-tag {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.8px;
+    overflow-wrap: anywhere;
   }
 
   .dossier-card h1 {
     font-size: 1.8rem;
-    margin-top: 2.5rem;
+    margin-top: 1rem;
+  }
+
+  .puzzle-layout {
+    min-width: 0;
+    gap: 1rem;
+  }
+
+  .panel-info,
+  .panel-interactive {
+    min-width: 0;
+    padding: 1.2rem;
+  }
+
+  .formula-box {
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    overflow-wrap: anywhere;
+  }
+
+  .key-word {
+    overflow-wrap: anywhere;
+  }
+
+  .vigenere-container,
+  .vigenere-scroll {
+    width: 100%;
+    min-width: 0;
   }
 
   .cipher-text {
     font-size: 1rem;
     letter-spacing: 1px;
+  }
+
+  .vigenere-table {
+    margin: 0;
   }
 
   .input-group {
@@ -480,5 +539,16 @@
     width: 23px;
     min-width: 23px;
     height: 23px;
+  }
+
+  .success-banner {
+    padding: 1rem;
+  }
+
+  .success-banner .btn-gold {
+    width: 100%;
+    padding: 0.8rem;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
   }
 }

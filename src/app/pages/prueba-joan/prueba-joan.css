@@ -472,3 +472,79 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+@media (max-width: 600px) {
+  .page-container {
+    min-height: 100svh;
+    padding: 1rem 0.8rem 2rem;
+  }
+
+  .top-bar {
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-items: flex-start;
+    font-size: 0.7rem;
+    letter-spacing: 0.8px;
+  }
+
+  .badge-mission {
+    overflow-wrap: anywhere;
+  }
+
+  .progress-indicator {
+    font-size: 0.68rem;
+  }
+
+  .content-wrapper {
+    min-height: 0;
+    align-items: flex-start;
+    padding: 1rem 0;
+  }
+
+  .dossier-card {
+    width: 100%;
+    padding: 4rem 1.2rem 1.5rem;
+  }
+
+  .stamp {
+    top: 1rem;
+    right: 1rem;
+    font-size: 0.7rem;
+  }
+
+  .dossier-tag {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.8px;
+    overflow-wrap: anywhere;
+  }
+
+  .dossier-card h1 {
+    font-size: clamp(1.6rem, 8vw, 1.9rem);
+  }
+
+  .puzzle-layout {
+    min-width: 0;
+    gap: 1rem;
+  }
+
+  .panel-info,
+  .panel-interactive {
+    min-width: 0;
+    padding: 1.2rem;
+  }
+
+  .cipher-text {
+    font-size: 1rem;
+    letter-spacing: 1px;
+    overflow-wrap: anywhere;
+  }
+
+  .input-group {
+    flex-direction: column;
+  }
+
+  .input-group .btn-gold {
+    width: 100%;
+  }
+}

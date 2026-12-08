@@ -475,9 +475,19 @@
 }
 
 @media (max-width: 600px) {
+  .final-container {
+    min-height: 100svh;
+    align-items: flex-start;
+  }
+
+  .dossier-wrapper {
+    padding: 0.75rem;
+  }
+
   .dossier-paper,
   .epic-vault {
-    padding: 3.5rem 1.2rem 1.8rem;
+    min-width: 0;
+    padding: 3.5rem 1rem 1.4rem;
   }
 
   .stamp,
@@ -487,10 +497,119 @@
     right: 1rem;
   }
 
+  .dossier-header h2 {
+    font-size: 1.45rem;
+    letter-spacing: 0.8px;
+    overflow-wrap: anywhere;
+  }
+
+  .board-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.8px;
+  }
+
+  .cork-board,
+  .notes-pool {
+    min-width: 0;
+    padding: 0.75rem;
+  }
+
+  .slots-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .postit-slot {
+    min-height: 94px;
+    min-width: 0;
+  }
+
+  .postit-slot:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 0.25rem);
+  }
+
+  .slot-placeholder {
+    font-size: 0.62rem;
+    letter-spacing: 0.5px;
+  }
+
+  .postits-grid {
+    gap: 0.7rem;
+  }
+
+  .postit {
+    width: min(100%, 140px);
+  }
+
   .dossier-footer,
   .epic-footer {
     flex-direction: column;
     align-items: stretch;
     text-align: center;
+  }
+
+  .dossier-footer button,
+  .epic-footer .btn-action {
+    width: 100%;
+  }
+
+  .status-pill {
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+    overflow-wrap: anywhere;
+  }
+
+  .epic-header h1 {
+    font-size: clamp(1.7rem, 8vw, 2.3rem);
+    letter-spacing: 1.5px;
+  }
+
+  .ordered-postits-strip {
+    display: none;
+  }
+
+  .master-cipher-box {
+    min-width: 0;
+    padding: 1rem 0.75rem;
+  }
+
+  .cipher-label {
+    font-size: 0.65rem;
+    letter-spacing: 1.2px;
+  }
+
+  .cipher-reveal {
+    font-size: clamp(1.25rem, 7vw, 1.8rem);
+    line-height: 1.35;
+    letter-spacing: 1px;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .cipher-sub {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .agent-top {
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .agent-card {
+    min-width: 0;
+    padding: 0.7rem;
+  }
+
+  .agent-card h3,
+  .agent-card p {
+    overflow-wrap: anywhere;
+  }
+
+  .transmission-end {
+    font-size: 0.72rem;
+    overflow-wrap: anywhere;
   }
 }

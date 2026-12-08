@@ -354,3 +354,113 @@
   background: #9e2a2b;
   color: #ffffff;
 }
+
+@media (max-width: 850px) {
+  .map-screen {
+    min-height: 100svh;
+    padding: 1rem;
+  }
+
+  .map-header {
+    align-items: flex-start;
+  }
+
+  .map-header > div:first-child {
+    min-width: 0;
+  }
+
+  .tag {
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+  }
+
+  .map-header h1 {
+    font-size: clamp(1.4rem, 7vw, 1.8rem);
+    letter-spacing: 1px;
+  }
+
+  .header-controls {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .fragments-hud {
+    flex: 1;
+    padding: 0.55rem 0.7rem;
+    font-size: 0.78rem;
+  }
+
+  .btn-reset {
+    padding: 0.55rem 0.7rem;
+    font-size: 0.72rem;
+  }
+
+  .map-instruction {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .tactical-board {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-height: 0;
+    padding: 0.75rem;
+    overflow: visible;
+  }
+
+  .route-svg {
+    display: none;
+  }
+
+  .map-node {
+    position: static;
+    width: 100%;
+    transform: none;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .node-marker {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+  }
+
+  .pulse-ring {
+    display: none;
+  }
+
+  .node-card {
+    flex: 1;
+    min-width: 0;
+    margin-top: 0;
+    padding: 0.55rem 0.65rem;
+    text-align: left;
+  }
+
+  .node-status {
+    font-size: 0.62rem;
+  }
+
+  .node-card h3 {
+    font-size: 0.95rem;
+  }
+
+  .node-card p {
+    font-size: 0.7rem;
+  }
+
+  .final-banner {
+    padding: 1.3rem 1rem;
+  }
+
+  .btn-epic-final {
+    width: 100%;
+    justify-content: center;
+    padding: 0.9rem 1rem;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+  }
+}

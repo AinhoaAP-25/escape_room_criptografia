@@ -65,7 +65,7 @@ export class MapaRecorrido implements AfterViewInit {
       criptografa: 'Joan Clarke',
       sector: 'Hut 8 Bletchley // Enigma',
       ruta: '/prueba-5',
-      x: 88,
+      x: 84,
       y: 58
     }
   ];
