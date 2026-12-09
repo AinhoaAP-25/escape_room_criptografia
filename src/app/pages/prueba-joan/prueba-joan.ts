@@ -29,7 +29,7 @@ export class PruebaJoan implements AfterViewInit {
   private readonly reflectorB = 'YRUHQSLDPXNGOKMIEBFZCWVJAT';
 
   // Posiciones de los rotores configuradas por el jugador (empieza en A - L - K para que deduzca la 'C')
-  posicionesRotores = [0, 11, 10]; 
+  posicionesRotores = [2, 11, 0]; 
 
   ngOnInit(): void {
     const palabraObjetivo = 'MENTES';
@@ -65,13 +65,13 @@ export class PruebaJoan implements AfterViewInit {
   }
 
   // Selector de qué letra del mensaje (índice 0..5) está probando ahora mismo
-  indiceLetraActual = 0;
+  indiceLetraActual = 4;
 
   // Pistas progresivas
   pistas = [
-    'Pista 1: Con una sola letra puede haber coincidencias casuales, por eso Joan Clarke usaba palabras probables (cribs) de varias letras: sabemos que Z -> E (Paso 2).',
-    'Pista 2: Prueba distintas posiciones iniciales en el Rotor 1 y comprueba en cada intento si el Paso 2 transforma la Z en E y si el Paso 1 produce una primera letra coherente en español.',
-    'Pista 3: Deja los rotores fijos y pulsa del Paso 1 al Paso 6 para leer las 6 letras descifradas. Esa es la palabra que debes introducir para superar la prueba.'
+    'Pista 1: Con una sola letra puede haber coincidencias casuales, por eso Joan Clarke usaba palabras probables (cribs) de varias letras: sabemos que la quinta letra cifrada se descifra como E (Paso 5).',
+    'Pista 2: Mantén fijos los rotores 1 y 2 (C - L) y ve cambiando el Rotor 3 hasta encontrar la posición donde el Paso 5 da E y las demás letras forman una palabra coherente en español.',
+    'Pista 3: Deja los rotores fijos en esa clave y pulsa del Paso 1 al Paso 6 para leer las 6 letras descifradas. Esa es la palabra que debes introducir para superar la prueba.'
   ];
   pistasDesbloqueadas = 0;
 
@@ -207,7 +207,7 @@ export class PruebaJoan implements AfterViewInit {
       });
     } else {
       this.mensajeError =
-        'Palabra incorrecta. Busca la posición del Rotor 1 donde Paso 1 (Q) -> M y Paso 2 (U) -> E.';
+        'Palabra incorrecta. Ajusta el Rotor 3 hasta que el Paso 5 dé E y la palabra completa tenga sentido.';
       this.cdr.detectChanges();
       gsap.fromTo('.error-msg', { x: -8 }, { x: 0, duration: 0.3, ease: 'elastic.out(1, 0.3)' });
     }
