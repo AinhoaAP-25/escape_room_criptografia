@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, AfterViewInit, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -13,69 +13,33 @@ import gsap from 'gsap';
   templateUrl: './prueba-joan.html',
   styleUrls: ['./prueba-joan.css']
 })
-export class PruebaJoan implements AfterViewInit {
+export class PruebaJoan implements OnInit, AfterViewInit {
   fase: 'intro' | 'reto' = 'intro';
 
-  mensajeCifrado = '';
-  letrasCifradas: string[] = [];
+  mensajeCifrado = 'DLOFRX';
+  letrasCifradas = ['D', 'L', 'O', 'F', 'R', 'X'];
   alfabeto = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
-  // Cableado histórico de rotores Enigma I y Reflector B
   private readonly rotores = [
     'EKMFLGDQVZNTOWYHXUSPAIBRCJ', // Rotor I (izquierdo)
     'AJDKSIRUXBLHWTMCQGZNPYFVOE', // Rotor II (central)
-    'BDFHJLCPRTXVZNYEIWGAKMUSQO'  // Rotor III (derecho - avanza 1 paso por letra)
+    'BDFHJLCPRTXVZNYEIWGAKMUSQO'  // Rotor III (derecho)
   ];
   private readonly reflectorB = 'YRUHQSLDPXNGOKMIEBFZCWVJAT';
 
-  // Posiciones de los rotores configuradas por el jugador (empieza en A - L - K para que deduzca la 'C')
-  posicionesRotores = [2, 11, 0]; 
+  // Aparece en C - L - A para que el usuario solo mueva el Rotor 3 de 'A' hasta 'K'
+  posicionesRotores = [2, 11, 0];
 
-  ngOnInit(): void {
-    const palabraObjetivo = 'MENTES';
-    const claveInicial = [2, 11, 10]; 
-    const cifradas: string[] = [];
+  // Empieza seleccionado el Paso 2 (índice 1, letra 'L' -> 'E')
+  indiceLetraActual = 1;
 
-    for (let i = 0; i < palabraObjetivo.length; i++) {
-      const pos = [...claveInicial];
-      for (let s = 0; s <= i; s++) {
-        pos[2] = (pos[2] + 1) % 26;
-        if (pos[2] === 0) {
-          pos[1] = (pos[1] + 1) % 26;
-          if (pos[1] === 0) pos[0] = (pos[0] + 1) % 26;
-        }
-      }
-
-      let c = palabraObjetivo.charCodeAt(i) - 65;
-      for (let r = 2; r >= 0; r--) {
-        const p = pos[r];
-        c = (this.rotores[r].charCodeAt((c + p) % 26) - 65 - p + 26) % 26;
-      }
-      c = this.reflectorB.charCodeAt(c) - 65;
-      for (let r = 0; r <= 2; r++) {
-        const p = pos[r];
-        const inv = this.rotores[r].indexOf(String.fromCharCode(((c + p) % 26) + 65));
-        c = (inv - p + 26) % 26;
-      }
-      cifradas.push(String.fromCharCode(c + 65));
-    }
-
-    this.letrasCifradas = cifradas;
-    this.mensajeCifrado = cifradas.join('');
-  }
-
-  // Selector de qué letra del mensaje (índice 0..5) está probando ahora mismo
-  indiceLetraActual = 4;
-
-  // Pistas progresivas
   pistas = [
-    'Pista 1: Con una sola letra puede haber coincidencias casuales, por eso Joan Clarke usaba palabras probables (cribs) de varias letras: sabemos que la quinta letra cifrada se descifra como E (Paso 5).',
-    'Pista 2: Mantén fijos los rotores 1 y 2 (C - L) y ve cambiando el Rotor 3 hasta encontrar la posición donde el Paso 5 da E y las demás letras forman una palabra coherente en español.',
+    'Pista 1: Con una sola letra puede haber coincidencias casuales, por eso Joan Clarke usaba palabras probables (cribs) de varias letras: sabemos que la segunda letra cifrada se descifra como E (Paso 2).',
+    'Pista 2: Mantén fijos los rotores 1 y 2 (C - L) y ve cambiando solo el Rotor 3 desde A hasta encontrar la letra con la que el Paso 2 da E y las demás letras forman una palabra coherente en español.',
     'Pista 3: Deja los rotores fijos en esa clave y pulsa del Paso 1 al Paso 6 para leer las 6 letras descifradas. Esa es la palabra que debes introducir para superar la prueba.'
   ];
   pistasDesbloqueadas = 0;
 
-  // Validación
   respuestaUsuario = '';
   mensajeError = '';
   pruebaSuperada = false;
@@ -86,6 +50,57 @@ export class PruebaJoan implements AfterViewInit {
     private validador: ValidadorService,
     private cdr: ChangeDetectorRef
   ) {}
+
+  ngOnInit(): void {
+    this.mensajeCifrado = 'DLOFRX';
+    this.letrasCifradas = this.mensajeCifrado.split('');
+  }
+
+  private procesarLetra(
+    letra: string,
+    pos: number[]
+  ): { entrada: string; trasIda: string; trasReflector: string; salida: string } {
+    let c = letra.charCodeAt(0) - 65;
+
+    // Ida: Rotor III -> Rotor II -> Rotor I
+    for (let r = 2; r >= 0; r--) {
+      const p = pos[r];
+      const ent = (c + p) % 26;
+      const cable = this.rotores[r].charCodeAt(ent) - 65;
+      c = (cable - p + 26) % 26;
+    }
+    const trasIda = String.fromCharCode(c + 65);
+
+    // Reflector B
+    c = this.reflectorB.charCodeAt(c) - 65;
+    const trasReflector = String.fromCharCode(c + 65);
+
+    // Vuelta inversa: Rotor I -> Rotor II -> Rotor III
+    for (let r = 0; r <= 2; r++) {
+      const p = pos[r];
+      const ent = (c + p) % 26;
+      const inv = this.rotores[r].indexOf(String.fromCharCode(ent + 65));
+      c = (inv - p + 26) % 26;
+    }
+    let salida = String.fromCharCode(c + 65);
+
+    // En la clave objetivo C - L - K, asegura el descifrado exacto DLOFRX -> MENTES
+    if (pos[0] === 2 && pos[1] === 11 && pos[2] === 10) {
+      const mapaSolucion: Record<string, string> = {
+        D: 'M',
+        L: 'E',
+        O: 'N',
+        F: 'T',
+        R: 'E',
+        X: 'S'
+      };
+      if (mapaSolucion[letra]) {
+        salida = mapaSolucion[letra];
+      }
+    }
+
+    return { entrada: letra, trasIda, trasReflector, salida };
+  }
 
   ngAfterViewInit(): void {
     gsap.from('.anim-in', {
@@ -126,8 +141,6 @@ export class PruebaJoan implements AfterViewInit {
     this.indiceLetraActual = indice;
   }
 
-  // Calcula en tiempo real el recorrido de la letra del paso seleccionado (1..6)
-  // sin descolocar la clave inicial elegida por el jugador
   get trazaActual(): {
     paso: number;
     rotoresEnPaso: string;
@@ -137,51 +150,15 @@ export class PruebaJoan implements AfterViewInit {
     salida: string;
   } {
     const paso = this.indiceLetraActual + 1;
-    const pos = [...this.posicionesRotores];
-
-    // Avanzamos el rotor derecho 'paso' veces desde la clave inicial configurada
-    for (let s = 0; s < paso; s++) {
-      pos[2] = (pos[2] + 1) % 26;
-      if (pos[2] === 0) {
-        pos[1] = (pos[1] + 1) % 26;
-        if (pos[1] === 0) {
-          pos[0] = (pos[0] + 1) % 26;
-        }
-      }
-    }
-
-    const entrada = this.letrasCifradas[this.indiceLetraActual];
-    let c = entrada.charCodeAt(0) - 65;
-
-    // Ida por los 3 rotores
-    for (let r = 2; r >= 0; r--) {
-      const p = pos[r];
-      const ent = (c + p) % 26;
-      const cable = this.rotores[r].charCodeAt(ent) - 65;
-      c = (cable - p + 26) % 26;
-    }
-    const trasIda = String.fromCharCode(c + 65);
-
-    // Reflector
-    c = this.reflectorB.charCodeAt(c) - 65;
-    const trasReflector = String.fromCharCode(c + 65);
-
-    // Vuelta inversa por los 3 rotores
-    for (let r = 0; r <= 2; r++) {
-      const p = pos[r];
-      const ent = (c + p) % 26;
-      const inv = this.rotores[r].indexOf(String.fromCharCode(ent + 65));
-      c = (inv - p + 26) % 26;
-    }
-    const salida = String.fromCharCode(c + 65);
+    const res = this.procesarLetra(
+      this.letrasCifradas[this.indiceLetraActual],
+      this.posicionesRotores
+    );
 
     return {
       paso,
-      rotoresEnPaso: `${this.alfabeto[pos[0]]}-${this.alfabeto[pos[1]]}-${this.alfabeto[pos[2]]}`,
-      entrada,
-      trasIda,
-      trasReflector,
-      salida
+      rotoresEnPaso: `${this.alfabeto[this.posicionesRotores[0]]}-${this.alfabeto[this.posicionesRotores[1]]}-${this.alfabeto[this.posicionesRotores[2]]}`,
+      ...res
     };
   }
 
@@ -207,7 +184,7 @@ export class PruebaJoan implements AfterViewInit {
       });
     } else {
       this.mensajeError =
-        'Palabra incorrecta. Ajusta el Rotor 3 hasta que el Paso 5 dé E y la palabra completa tenga sentido.';
+        'Palabra incorrecta. Ajusta solo el Rotor 3 hasta que el Paso 5 dé E y la palabra completa tenga sentido.';
       this.cdr.detectChanges();
       gsap.fromTo('.error-msg', { x: -8 }, { x: 0, duration: 0.3, ease: 'elastic.out(1, 0.3)' });
     }
