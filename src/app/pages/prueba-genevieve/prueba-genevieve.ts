@@ -28,9 +28,9 @@ export class PruebaGenevieve implements AfterViewInit {
 
   // Pistas progresivas
   pistas = [
-    'Pista 1: Para encontrar el inverso multiplicativo de a = 7 módulo 26, busca un número x tal que (7 · x) mod 26 = 1.',
-    'Pista 2: Es decir, buscas un múltiplo de 7 que al dividirlo entre 26 deje resto 1.',
-    'Pista 3: Cuando tengas ese valor de a⁻¹ introducido en el paso 1, selecciona cada letra de NQ en el paso 2 para leer su letra original.'
+    'Pista 1: Alinea las 8 letras del mensaje QRHXCHEG con la clave repetida BATEYBAT, letra por letra (1ª con B, 2ª con A, 3ª con T, etc.).',
+    'Pista 2: Ejemplo con la primera letra: Q (16) menos B (1) da 15, que corresponde a P. En la tabla, entra por la fila B, busca la Q y sube hasta la cabecera de esa columna.',
+    'Pista 3: Si al aplicar P = (C - K) mod 26 la resta da un número negativo (porque la letra de la clave va después en el alfabeto que la cifrada), súmale 26 para obtener la posición correcta.'
   ];
   pistasDesbloqueadas = 0;
 
