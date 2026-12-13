@@ -29,8 +29,8 @@ export class PruebaGenevieve implements AfterViewInit {
   // Pistas progresivas
   pistas = [
     'Pista 1: Para encontrar el inverso multiplicativo de a = 7 módulo 26, busca un número x tal que (7 · x) mod 26 = 1.',
-    'Pista 2: Es decir, buscas un múltiplo de 7 que al dividirlo entre 26 deje resto 1. Ve probando valores en el "Buscador de inverso" hasta que el resultado modular sea exactamente 1.',
-    'Pista 3: Cuando tengas ese valor de a⁻¹ introducido en el paso 1, selecciona cada letra de NQ en el paso 2 para leer su letra original (recuerda que si y - 3 da negativo, al hacer mod 26 se suma 26).'
+    'Pista 2: Es decir, buscas un múltiplo de 7 que al dividirlo entre 26 deje resto 1.',
+    'Pista 3: Cuando tengas ese valor de a⁻¹ introducido en el paso 1, selecciona cada letra de NQ en el paso 2 para leer su letra original.'
   ];
   pistasDesbloqueadas = 0;
 
