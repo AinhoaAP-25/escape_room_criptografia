@@ -27,8 +27,8 @@
         </p>
         <div class="highlight-box">
           <strong>TU MISIÓN:</strong> Has interceptado la última palabra del mensaje maestro cifrada con Enigma. 
-          De la clave inicial solo conservamos los dos primeros rotores (<strong>C &minus; L &minus; ?</strong>)
-          pero sabemos por contexto que la <strong>segunda letra descifrada es E</strong>.
+          Los tres rotores parten de la clave inicial <strong>A &minus; A &minus; A</strong>. Deberás operar manualmente 
+          el <strong>Rotor 3</strong> avanzándolo una posición antes de descifrar cada letra del mensaje.
         </div>
       </div>
 
@@ -47,21 +47,21 @@
     <div class="panel-info reto-anim">
       <h2>CRIPTANALISIS DE ENIGMA</h2>
       <p class="instruction">
-        Enigma es un cifrado polialfabético: cada vez que se procesa una letra,
-        el rotor derecho avanza +1 posición, cambiando por completo el alfabeto 
-        de sustitución en cada paso.
+        Enigma es un <strong>cifrado polialfabético</strong>: en cada pulsación, el rotor derecho 
+        (<strong>Rotor 3</strong>) gira <strong>+1 posición</strong> antes de que la señal atraviese 
+        el circuito, alterando el alfabeto de sustitución en cada letra.
       </p>
 
       <div class="formula-box">
-        Rotores: C &minus; L &minus; ? &nbsp;|&nbsp; Crib: Paso 2 &rarr; E
+        Partida: A &minus; A &minus; A &nbsp;|&nbsp; Avance Rotor 3: +1 por letra
       </div>
 
       <div class="intercepted-box">
         <span class="label">MENSAJE INTERCEPTADO:</span>
         <div class="cipher-text">{{ mensajeCifrado }}</div>
         <ol class="steps-guide">
-          <li>Busca una letra del <strong>Rotor 3</strong> con la que el <strong>Paso 2</strong> de como resultado <strong>E</strong>.</li>
-          <li>Sin volver a tocar los rotores, pulsa los botones <strong>Paso 1 al 6</strong> para leer la palabra completa.</li>
+          <li>Parte con los tres rotores alineados en <strong>A &minus; A &minus; A</strong>.</li>
+          <li>Recorre el mensaje letra a letra (<strong>Paso 1 al 6</strong>), aplicando en cada pulsación el giro previo del <strong>Rotor 3</strong> antes de leer la letra descifrada.</li>
         </ol>
       </div>
 
@@ -86,7 +86,7 @@
 
       <!-- 1. Ajuste de rotores -->
       <div class="config-block">
-        <span class="block-title">1. AJUSTA EL ROTOR 3 (MANTÉN C &minus; L FIJOS):</span>
+        <span class="block-title">1. AVANZA EL ROTOR 3 (+1 ANTES DE CADA LETRA):</span>
         <div class="rotors-rack">
           <div class="rotor-unit" *ngFor="let pos of posicionesRotores; let i = index">
             <span class="rotor-label">ROTOR {{ i + 1 }}</span>
@@ -114,7 +114,7 @@
         <!-- Recorrido visual de la señal eléctrica -->
         <div class="signal-trace">
           <div class="trace-header">
-            <span>Clave configurada en Paso {{ trazaActual.paso }}: <strong>{{ trazaActual.rotoresEnPaso }}</strong></span>
+            <span>Posición actual en Paso {{ trazaActual.paso }}: <strong>{{ trazaActual.rotoresEnPaso }}</strong></span>
           </div>
           <div class="trace-flow">
             <div class="trace-node">
@@ -159,7 +159,7 @@
       <!-- Banner de éxito -->
       <div class="success-banner" *ngIf="pruebaSuperada">
         <div class="fragment-unlocked">FRAGMENTO 5 DESBLOQUEADO</div>
-        <p>¡Misión cumplida! Has encontrado la posición del Rotor 3 y descifrado el mensaje de Joan Clarke.</p>
+        <p>¡Misión cumplida! Has operado los rotores paso a paso y descifrado el mensaje de Joan Clarke.</p>
         <button class="btn-gold" (click)="irASiguientePrueba()">
           VOLVER AL MAPA DE OPERACIONES &rarr;
         </button>

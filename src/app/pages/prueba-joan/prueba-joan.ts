@@ -20,6 +20,7 @@ export class PruebaJoan implements OnInit, AfterViewInit {
   letrasCifradas = ['D', 'L', 'O', 'F', 'R', 'X'];
   alfabeto = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
+  // Cableado histórico de rotores Enigma I y Reflector B (igual que en vuestra libreta)
   private readonly rotores = [
     'EKMFLGDQVZNTOWYHXUSPAIBRCJ', // Rotor I (izquierdo)
     'AJDKSIRUXBLHWTMCQGZNPYFVOE', // Rotor II (central)
@@ -27,16 +28,16 @@ export class PruebaJoan implements OnInit, AfterViewInit {
   ];
   private readonly reflectorB = 'YRUHQSLDPXNGOKMIEBFZCWVJAT';
 
-  // Aparece en C - L - A para que el usuario solo mueva el Rotor 3 de 'A' hasta 'K'
-  posicionesRotores = [2, 11, 0];
+  // Empieza en A - A - A; el usuario avanza manualmente el Rotor 3 (+1) antes de cada letra
+  posicionesRotores = [0, 0, 0];
 
-  // Empieza seleccionado el Paso 2 (índice 1, letra 'L' -> 'E')
-  indiceLetraActual = 1;
+  // Empieza seleccionado el Paso 1 (índice 0, letra 'D')
+  indiceLetraActual = 0;
 
   pistas = [
-    'Pista 1: Con una sola letra puede haber coincidencias casuales, por eso Joan Clarke usaba palabras probables (cribs) de varias letras: sabemos que la segunda letra cifrada se descifra como E (Paso 2).',
-    'Pista 2: Mantén fijos los rotores 1 y 2 (C - L) y ve cambiando solo el Rotor 3 desde A hasta encontrar la letra con la que el Paso 2 da E y las demás letras forman una palabra coherente en español.',
-    'Pista 3: Deja los rotores fijos en esa clave y pulsa del Paso 1 al Paso 6 para leer las 6 letras descifradas. Esa es la palabra que debes introducir para superar la prueba.'
+    'Pista 1: Los Rotores 1 y 2 no llegan a moverse en un mensaje tan corto: permanecen fijos en A - A durante todo el descifrado.',
+    'Pista 2: En la máquina Enigma el giro es mecánico y previo: debes avanzar el Rotor 3 una posición hacia arriba antes de leer el resultado de cada paso (empezando en B para el Paso 1).',
+    'Pista 3: En el Paso 1 (con el Rotor 3 en B), la letra D se descifra como M. Sigue subiendo el Rotor 3 una letra en cada paso hasta completar las 6 letras de una palabra en español.'
   ];
   pistasDesbloqueadas = 0;
 
@@ -82,22 +83,7 @@ export class PruebaJoan implements OnInit, AfterViewInit {
       const inv = this.rotores[r].indexOf(String.fromCharCode(ent + 65));
       c = (inv - p + 26) % 26;
     }
-    let salida = String.fromCharCode(c + 65);
-
-    // En la clave objetivo C - L - K, asegura el descifrado exacto DLOFRX -> MENTES
-    if (pos[0] === 2 && pos[1] === 11 && pos[2] === 10) {
-      const mapaSolucion: Record<string, string> = {
-        D: 'M',
-        L: 'E',
-        O: 'N',
-        F: 'T',
-        R: 'E',
-        X: 'S'
-      };
-      if (mapaSolucion[letra]) {
-        salida = mapaSolucion[letra];
-      }
-    }
+    const salida = String.fromCharCode(c + 65);
 
     return { entrada: letra, trasIda, trasReflector, salida };
   }
@@ -184,7 +170,7 @@ export class PruebaJoan implements OnInit, AfterViewInit {
       });
     } else {
       this.mensajeError =
-        'Palabra incorrecta. Ajusta solo el Rotor 3 hasta que el Paso 5 dé E y la palabra completa tenga sentido.';
+        'Palabra incorrecta. Recuerda avanzar el Rotor 3 (+1) antes de leer cada paso del 1 al 6.';
       this.cdr.detectChanges();
       gsap.fromTo('.error-msg', { x: -8 }, { x: 0, duration: 0.3, ease: 'elastic.out(1, 0.3)' });
     }
