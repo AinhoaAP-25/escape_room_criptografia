@@ -28,9 +28,9 @@ export class PruebaGenevieve implements AfterViewInit {
 
   // Pistas progresivas
   pistas = [
-    'Pista 1: Alinea las 8 letras del mensaje QRHXCHEG con la clave repetida BATEYBAT, letra por letra (1ª con B, 2ª con A, 3ª con T, etc.).',
-    'Pista 2: Ejemplo con la primera letra: Q (16) menos B (1) da 15, que corresponde a P. En la tabla, entra por la fila B, busca la Q y sube hasta la cabecera de esa columna.',
-    'Pista 3: Si al aplicar P = (C - K) mod 26 la resta da un número negativo (porque la letra de la clave va después en el alfabeto que la cifrada), súmale 26 para obtener la posición correcta.'
+    'Pista 1: Para descifrar un cifrado afín necesitas invertir la fórmula E(x) = (7x + 3) mod 26. Busca primero el inverso modular de 7 en módulo 26, es decir, un número k tal que (7 · k) mod 26 = 1.',
+    'Pista 2: El inverso modular de 7 es 15 (7 · 15 = 105 = 4 · 26 + 1), así que la fórmula de descifrado es D(y) = 15 · (y - 3) mod 26.',
+    'Pista 3: Al calcular D(y) = 15 · (y - 3) mod 26, asegúrate de trabajar siempre con el resto positivo entre 0 y 25 (si el número es negativo, súmale 26; si pasa de 25, quédate con el resto de dividir entre 26).'
   ];
   pistasDesbloqueadas = 0;
 
