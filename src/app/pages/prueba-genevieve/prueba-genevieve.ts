@@ -29,7 +29,7 @@ export class PruebaGenevieve implements AfterViewInit {
   // Pistas progresivas
   pistas = [
     'Pista 1: Para descifrar un cifrado afín necesitas invertir la fórmula E(x) = (7x + 3) mod 26. Busca primero el inverso modular de 7 en módulo 26, es decir, un número k tal que (7 · k) mod 26 = 1.',
-    'Pista 2: El inverso modular de 7 es 15 (7 · 15 = 105 = 4 · 26 + 1), así que la fórmula de descifrado es D(y) = 15 · (y - 3) mod 26.',
+    'Pista 2: Prueba a multiplicar 7 por los números impares (entre 3 y 25) y quédate con aquel cuyo resultado al dividirlo entre 26 deje resto 1. Ese número será el factor multiplicador de tu fórmula inversa D(y) = k · (y - 3) mod 26.',
     'Pista 3: Al calcular D(y) = 15 · (y - 3) mod 26, asegúrate de trabajar siempre con el resto positivo entre 0 y 25 (si el número es negativo, súmale 26; si pasa de 25, quédate con el resto de dividir entre 26).'
   ];
   pistasDesbloqueadas = 0;
